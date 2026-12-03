@@ -10,7 +10,9 @@
         <dd class="col-sm-9">{{ materiel.reference }}</dd>
 
         <dt class="col-sm-3">Catégorie</dt>
-        <dd class="col-sm-9">{{ materiel.categorie.nom }}</dd>
+        <dd class="col-sm-9">
+            <a href="{{ path('app_materiel_categorie', {id: materiel.categorie.id}) }}">{{ materiel.categorie.nom }}</a>
+        </dd>
 
         <dt class="col-sm-3">Date d'achat</dt>
         <dd class="col-sm-9">{{ materiel.dateAchat ? materiel.dateAchat|date('d/m/Y') : 'Inconnue' }}</dd>

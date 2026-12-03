@@ -27,7 +27,7 @@
                 <tr>
                     <td>{{ materiel.reference }}</td>
                     <td><a href="{{ path('app_materiel_show', {id: materiel.id}) }}">{{ materiel.nom }}</a></td>
-                    <td>{{ materiel.categorie.nom }}</td>
+                    <td><a href="{{ path('app_materiel_categorie', {id: materiel.categorie.id}) }}">{{ materiel.categorie.nom }}</a></td>
                 </tr>
             {% else %}
                 <tr><td colspan="3">Aucun matériel trouvé.</td></tr>

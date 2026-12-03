@@ -31,4 +31,12 @@ final class MaterielController extends AbstractController
             'materiel' => $materiel,
         ]);
     }
+
+    #[Route('/categorie/{id}', name: 'app_materiel_categorie', requirements: ['id' => '\d+'])]
+    public function categorie(Categorie $categorie): Response
+    {
+        return $this->render('materiel/categorie.html.twig', [
+            'categorie' => $categorie,
+        ]);
+    }
 }

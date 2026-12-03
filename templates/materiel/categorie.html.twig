@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ categorie.nom }}{% endblock %}
+
+{% block body %}
+    <h1>{{ categorie.nom }}</h1>
+    <p>{{ categorie.materiels|length }} matériel(s) dans cette catégorie.</p>
+
+    <ul class="list-group mb-3">
+        {% for materiel in categorie.materiels %}
+            <li class="list-group-item">
+                <a href="{{ path('app_materiel_show', {id: materiel.id}) }}">{{ materiel.reference }} · {{ materiel.nom }}</a>
+            </li>
+        {% else %}
+            <li class="list-group-item">Aucun matériel.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{{ path('app_materiel_index') }}" class="btn btn-secondary">Retour au catalogue</a>
+{% endblock %}
