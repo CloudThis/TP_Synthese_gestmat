@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Controller;
+
+use App\Entity\Categorie;
+use App\Entity\Materiel;
+use App\Repository\MaterielRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+
+#[Route('/materiels')]
+final class MaterielController extends AbstractController
+{
+    #[Route('', name: 'app_materiel_index')]
+    public function index(Request $request, MaterielRepository $materielRepository): Response
+    {
+        $q = trim($request->query->getString('q'));
+
+        return $this->render('materiel/index.html.twig', [
+            'materiels' => $materielRepository->findAvecCategorie($q),
+            'q' => $q,
+        ]);
+    }
+}
