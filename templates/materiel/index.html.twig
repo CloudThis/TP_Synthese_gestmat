@@ -26,7 +26,7 @@
             {% for materiel in materiels %}
                 <tr>
                     <td>{{ materiel.reference }}</td>
-                    <td>{{ materiel.nom }}</td>
+                    <td><a href="{{ path('app_materiel_show', {id: materiel.id}) }}">{{ materiel.nom }}</a></td>
                     <td>{{ materiel.categorie.nom }}</td>
                 </tr>
             {% else %}

@@ -23,4 +23,12 @@ final class MaterielController extends AbstractController
             'q' => $q,
         ]);
     }
+
+    #[Route('/{id}', name: 'app_materiel_show', requirements: ['id' => '\d+'])]
+    public function show(Materiel $materiel): Response
+    {
+        return $this->render('materiel/show.html.twig', [
+            'materiel' => $materiel,
+        ]);
+    }
 }
