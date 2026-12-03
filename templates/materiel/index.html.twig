@@ -5,6 +5,15 @@
 {% block body %}
     <h1>Catalogue du matériel</h1>
 
+    <form method="get" action="{{ path('app_materiel_index') }}" class="d-flex gap-2 mb-3">
+        <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Rechercher un matériel…">
+        <button type="submit" class="btn btn-primary">Rechercher</button>
+    </form>
+
+    {% if q %}
+        <p>{{ materiels|length }} résultat(s) pour « {{ q }} ».</p>
+    {% endif %}
+
     <table class="table table-striped">
         <thead>
             <tr>
