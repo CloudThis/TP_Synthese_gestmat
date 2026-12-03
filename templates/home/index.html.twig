@@ -4,4 +4,6 @@
 
 {% block body %}
     <h1>Prêt de matériel</h1>
+    <p class="lead">Le lycée compte {{ nbMateriels }} matériels.</p>
+    <a href="{{ path('app_materiel_index') }}" class="btn btn-primary">Voir le catalogue</a>
 {% endblock %}
