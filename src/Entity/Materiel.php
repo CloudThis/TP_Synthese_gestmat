@@ -126,6 +126,17 @@ class Materiel
         return $this->prets;
     }
 
+    public function estDisponible(): bool
+    {
+        foreach ($this->prets as $pret) {
+            if ($pret->getDateRetour() === null) {
+                return false; // un prêt en cours : le matériel n'est pas disponible
+            }
+        }
+
+        return true;
+    }
+
     public function addPret(Pret $pret): static
     {
         if (!$this->prets->contains($pret)) {

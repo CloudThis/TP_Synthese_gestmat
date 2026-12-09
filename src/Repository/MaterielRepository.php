@@ -27,6 +27,8 @@ public function findAvecCategorie(?string $recherche = null): array
     $qb = $this->createQueryBuilder('m')
         ->join('m.categorie', 'c')
         ->addSelect('c')
+        ->leftJoin('m.prets', 'p')
+        ->addSelect('p')
         ->orderBy('m.nom', 'ASC');
 
     if ($recherche) {
