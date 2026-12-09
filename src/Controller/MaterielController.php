@@ -11,6 +11,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 #[Route('/materiels')]
 final class MaterielController extends AbstractController
@@ -27,6 +28,7 @@ final class MaterielController extends AbstractController
     }
 
     #[Route('/nouveau', name: 'app_materiel_new', methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
         $materiel = new Materiel();
@@ -56,6 +58,7 @@ final class MaterielController extends AbstractController
     }
 
     #[Route('/{id}/modifier', name: 'app_materiel_edit', requirements: ['id' => '\d+'], methods: ['GET', 'POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     public function edit(Materiel $materiel, Request $request, EntityManagerInterface $entityManager): Response
     {
         $form = $this->createForm(MaterielType::class, $materiel);
@@ -76,6 +79,7 @@ final class MaterielController extends AbstractController
     }
 
     #[Route('/{id}/supprimer', name: 'app_materiel_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
     public function delete(Materiel $materiel, Request $request, EntityManagerInterface $entityManager): Response
     {
         if ($this->isCsrfTokenValid('supprimer' . $materiel->getId(), $request->getPayload()->getString('_token'))) {
