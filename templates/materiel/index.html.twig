@@ -4,8 +4,9 @@
 
 {% block body %}
     <h1>Catalogue du matériel</h1>
-    <a href="{{ path('app_materiel_new') }}" class="btn btn-success mb-3">Ajouter un matériel</a>
-
+    {% if is_granted('ROLE_GESTIONNAIRE') %}
+        <a href="{{ path('app_materiel_new') }}" class="btn btn-success mb-3">Ajouter un matériel</a>
+    {% endif %}
     <form method="get" action="{{ path('app_materiel_index') }}" class="d-flex gap-2 mb-3">
         <input type="search" name="q" value="{{ q }}" class="form-control" placeholder="Rechercher un matériel…">
         <button type="submit" class="btn btn-primary">Rechercher</button>
