@@ -8,6 +8,7 @@ use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
 use App\Entity\User;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use App\Entity\Pret;
 
 class AppFixtures extends Fixture
 {
@@ -49,6 +50,7 @@ class AppFixtures extends Fixture
             $materiel->setDateAchat($dateAchat ? new \DateTimeImmutable($dateAchat) : null);
             $materiel->setCategorie($categories[$nomCategorie]);
             $manager->persist($materiel);
+            $listeMateriels[] = $materiel;
         }
         
         // Utilisateurs (mot de passe : motdepasse)
@@ -65,6 +67,24 @@ class AppFixtures extends Fixture
             $user->setRoles($roles);
             $user->setPassword($this->passwordHasher->hashPassword($user, 'motdepasse'));
             $manager->persist($user);
+            $utilisateurs[$email] = $user;
+        }
+
+        // Prêts : [matériel, emprunteur, début, retour prévu, retour]
+        $prets = [
+            [$listeMateriels[0], 'eleve@gestmat.fr', '-20 days', '-10 days', '-12 days'], // rendu
+            [$listeMateriels[5], 'eleve@gestmat.fr', '-3 days', '+7 days', null],        // en cours
+            [$listeMateriels[7], 'eleve2@gestmat.fr', '-15 days', '-5 days', null],      // en retard
+        ];
+
+        foreach ($prets as [$materiel, $email, $debut, $prevue, $retour]) {
+            $pret = new Pret();
+            $pret->setMateriel($materiel);
+            $pret->setEmprunteur($utilisateurs[$email]);
+            $pret->setDateDebut(new \DateTimeImmutable($debut));
+            $pret->setDateRetourPrevue(new \DateTimeImmutable($prevue));
+            $pret->setDateRetour($retour ? new \DateTimeImmutable($retour) : null);
+            $manager->persist($pret);
         }
 
         $manager->flush();
