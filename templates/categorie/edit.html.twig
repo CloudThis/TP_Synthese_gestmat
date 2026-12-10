@@ -9,6 +9,12 @@
 
     <div class="d-flex gap-2 mt-2">
         <a href="{{ path('app_categorie_index') }}" class="btn btn-secondary">Retour à la liste</a>
-        {{ include('categorie/_delete_form.html.twig') }}
+        {% if categorie.materiels is empty %}
+            {{ include('categorie/_delete_form.html.twig') }}
+        {% else %}
+            <span class="align-self-center text-muted">
+                Suppression impossible : {{ categorie.materiels|length }} matériel(s) dans cette catégorie.
+            </span>
+        {% endif %}
     </div>
 {% endblock %}
