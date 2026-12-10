@@ -34,4 +34,39 @@
             </form>
         {% endif %}
     </div>
+
+    {% if is_granted('ROLE_GESTIONNAIRE') %}
+        <h2 class="h4 mt-4">Historique des prêts</h2>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Emprunteur</th>
+                    <th>Début</th>
+                    <th>Retour prévu</th>
+                    <th>Retour</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for pret in materiel.prets %}
+                <tr>
+                    <td>{{ pret.emprunteur.email }}</td>
+                    <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
+                    <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                    <td>
+                        {% if pret.dateRetour %}
+                            {{ pret.dateRetour|date('d/m/Y') }}
+                        {% else %}
+                            <form method="post" action="{{ path('app_pret_retour', {id: pret.id}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('retour' ~ pret.id) }}">
+                                <button type="submit" class="btn btn-sm btn-outline-success">Enregistrer le retour</button>
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">Aucun prêt.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
 {% endblock %}

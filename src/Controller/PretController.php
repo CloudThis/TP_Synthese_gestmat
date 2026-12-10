@@ -45,4 +45,18 @@ final class PretController extends AbstractController
             'form' => $form,
         ]);
     }
+
+    #[Route('/prets/{id}/retour', name: 'app_pret_retour', requirements: ['id' => '\d+'], methods: ['POST'])]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
+    public function retour(Pret $pret, Request $request, EntityManagerInterface $entityManager): Response
+    {
+        if ($this->isCsrfTokenValid('retour' . $pret->getId(), $request->getPayload()->getString('_token'))) {
+            $pret->setDateRetour(new \DateTimeImmutable('today'));
+            $entityManager->flush();
+
+            $this->addFlash('success', 'Le retour a bien été enregistré.');
+        }
+
+        return $this->redirectToRoute('app_materiel_show', ['id' => $pret->getMateriel()->getId()]);
+    }
 }

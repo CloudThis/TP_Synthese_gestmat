@@ -45,7 +45,7 @@ class Materiel
      * @var Collection<int, Pret>
      */
     #[ORM\OneToMany(targetEntity: Pret::class, mappedBy: 'materiel')]
-    #[ORM\OrderBy(['dateDebut' => 'DESC'])]
+    #[ORM\OrderBy(['dateDebut' => 'DESC', 'id' => 'DESC'])]
     private Collection $prets;
 
     public function __construct()
