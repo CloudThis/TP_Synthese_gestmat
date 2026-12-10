@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes prêts{% endblock %}
+
+{% block body %}
+    <h1>Mes prêts</h1>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Matériel</th>
+                <th>Début</th>
+                <th>Retour prévu</th>
+                <th>État</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for pret in prets %}
+            <tr>
+                <td><a href="{{ path('app_materiel_show', {id: pret.materiel.id}) }}">{{ pret.materiel.nom }}</a></td>
+                <td>{{ pret.dateDebut|date('d/m/Y') }}</td>
+                <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                <td>
+                    {% if pret.dateRetour %}
+                        <span class="badge bg-secondary">Rendu le {{ pret.dateRetour|date('d/m/Y') }}</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">En cours</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">Vous n'avez aucun prêt.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
