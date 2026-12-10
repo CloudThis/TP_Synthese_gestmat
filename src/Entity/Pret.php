@@ -101,4 +101,19 @@ class Pret
 
         return $this;
     }
+
+    public function estEnRetard(): bool
+    {
+        return $this->dateRetour === null
+            && $this->dateRetourPrevue < new \DateTimeImmutable('today');
+    }
+
+    public function getJoursDeRetard(): int
+    {
+        if (!$this->estEnRetard()) {
+            return 0;
+        }
+
+        return $this->dateRetourPrevue->diff(new \DateTimeImmutable('today'))->days;
+    }
 }

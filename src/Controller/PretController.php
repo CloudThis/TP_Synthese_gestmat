@@ -72,4 +72,13 @@ final class PretController extends AbstractController
             ),
         ]);
     }
+
+    #[Route('/prets/retards', name: 'app_pret_retards')]
+    #[IsGranted('ROLE_GESTIONNAIRE')]
+    public function retards(PretRepository $pretRepository): Response
+    {
+        return $this->render('pret/retards.html.twig', [
+            'prets' => $pretRepository->findEnRetard(),
+        ]);
+    }
 }

@@ -33,6 +33,11 @@
                             <a class="nav-link" href="{{ path('app_categorie_index') }}">Catégories</a>
                         </li>
                     {% endif %}
+                    {% if is_granted('ROLE_GESTIONNAIRE') %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_pret_retards') }}">Retards</a>
+                        </li>
+                    {% endif %}
                 </ul>
                 <ul class="navbar-nav">
                     {% if app.user %}

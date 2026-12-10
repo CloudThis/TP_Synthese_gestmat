@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Prêts en retard{% endblock %}
+
+{% block body %}
+    <h1>Prêts en retard</h1>
+    <p>{{ prets|length }} prêt(s) en retard.</p>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Matériel</th>
+                <th>Emprunteur</th>
+                <th>Retour prévu</th>
+                <th>Retard</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for pret in prets %}
+            <tr>
+                <td><a href="{{ path('app_materiel_show', {id: pret.materiel.id}) }}">{{ pret.materiel.reference }} · {{ pret.materiel.nom }}</a></td>
+                <td>{{ pret.emprunteur.email }}</td>
+                <td>{{ pret.dateRetourPrevue|date('d/m/Y') }}</td>
+                <td><span class="badge bg-danger">{{ pret.joursDeRetard }} jour(s)</span></td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">Aucun prêt en retard.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

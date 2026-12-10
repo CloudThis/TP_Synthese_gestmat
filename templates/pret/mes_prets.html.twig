@@ -23,6 +23,8 @@
                 <td>
                     {% if pret.dateRetour %}
                         <span class="badge bg-secondary">Rendu le {{ pret.dateRetour|date('d/m/Y') }}</span>
+                    {% elseif pret.estEnRetard %}
+                        <span class="badge bg-danger">En retard de {{ pret.joursDeRetard }} jour(s)</span>
                     {% else %}
                         <span class="badge bg-warning text-dark">En cours</span>
                     {% endif %}

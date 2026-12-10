@@ -16,6 +16,26 @@ class PretRepository extends ServiceEntityRepository
         parent::__construct($registry, Pret::class);
     }
 
+    /**
+     * Prêts non rendus dont la date de retour prévue est dépassée, les plus anciens d'abord.
+     *
+     * @return Pret[]
+     */
+    public function findEnRetard(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->join('p.materiel', 'm')
+            ->addSelect('m')
+            ->join('p.emprunteur', 'u')
+            ->addSelect('u')
+            ->where('p.dateRetour IS NULL')
+            ->andWhere('p.dateRetourPrevue < :aujourdhui')
+            ->setParameter('aujourdhui', new \DateTimeImmutable('today'))
+            ->orderBy('p.dateRetourPrevue', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }    
+
 //    /**
 //     * @return Pret[] Returns an array of Pret objects
 //     */
